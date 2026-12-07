@@ -1,6 +1,7 @@
 import {
   createOrder,
-  updateOrderStatus
+  updateOrderStatus,
+  deleteOrder
 } from '../repositories/order.repository.js';
 
 export async function placeOrder(data) {
@@ -82,4 +83,12 @@ export async function changeOrderStatus(orderId, newStatus) {
     newStatus,
     allowedTransitions[newStatus]
   );
+}
+
+export async function removeOrder(orderId) {
+  if (!Number.isInteger(orderId) || orderId <= 0) {
+    throw new Error('Некоректний ID замовлення');
+  }
+
+  return deleteOrder(orderId);
 }

@@ -108,3 +108,23 @@ export async function updateOrderStatus(
     });
   });
 }
+
+export async function deleteOrder(orderId) {
+  const deleted = await prisma.order.deleteMany({
+    where: {
+      id: orderId,
+      status: 'CANCELLED'
+    }
+  });
+
+  if (deleted.count === 0) {
+    throw new Error(
+      'Замовлення не знайдено або воно не скасоване'
+    );
+  }
+
+  return {
+    orderId,
+    deleted: true
+  };
+}
