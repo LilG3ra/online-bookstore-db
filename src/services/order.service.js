@@ -1,4 +1,7 @@
-import { createOrder } from '../repositories/order.repository.js';
+import {
+  createOrder,
+  updateOrderStatus
+} from '../repositories/order.repository.js';
 
 export async function placeOrder(data) {
   if (!data || typeof data !== 'object') {
@@ -57,4 +60,26 @@ export async function placeOrder(data) {
       (a, b) => a.editionId - b.editionId
     )
   });
+}
+
+export async function changeOrderStatus(orderId, newStatus) {
+  if (!Number.isInteger(orderId) || orderId <= 0) {
+    throw new Error('Некоректний ID замовлення');
+  }
+
+  const allowedTransitions = {
+    PROCESSING: ['PENDING'],
+    COMPLETED: ['PROCESSING'],
+    CANCELLED: ['PENDING', 'PROCESSING']
+  };
+
+  if (!Object.hasOwn(allowedTransitions, newStatus)) {
+    throw new Error('Некоректний статус замовлення');
+  }
+
+  return updateOrderStatus(
+    orderId,
+    newStatus,
+    allowedTransitions[newStatus]
+  );
 }

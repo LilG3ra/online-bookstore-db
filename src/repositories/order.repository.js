@@ -59,3 +59,52 @@ export async function createOrder(data) {
     });
   });
 }
+
+export async function updateOrderStatus(
+  orderId, newStatus, allowedFrom
+) {
+  return prisma.$transaction(async (tx) => {
+    const updated = await tx.order.updateMany({
+      where: {
+        id: orderId,
+        status: { in: allowedFrom }
+      },
+      data: {
+        status: newStatus
+      }
+    });
+
+    if (updated.count === 0) {
+      const order = await tx.order.findUnique({
+        where: { id: orderId }
+      });
+
+      if (!order) {
+        throw new Error('Замовлення не знайдено');
+      }
+
+      throw new Error('Недопустима зміна статусу');
+    }
+
+    if (newStatus === 'CANCELLED') {
+      const items = await tx.orderItem.findMany({
+        where: { orderId },
+        orderBy: { editionId: 'asc' }
+      });
+
+      for (const item of items) {
+        await tx.edition.update({
+          where: { id: item.editionId },
+          data: {
+            stock: { increment: item.quantity }
+          }
+        });
+      }
+    }
+
+    return tx.order.findUniqueOrThrow({
+      where: { id: orderId },
+      include: { items: true }
+    });
+  });
+}
