@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: INSERT: Створення замовлення
+ok 1 - INSERT: Створення замовлення
+  ---
+  duration_ms: 2150.879
+  type: 'test'
+  ...
+# Subtest: UPDATE: Опрацювання замовлення
+ok 2 - UPDATE: Опрацювання замовлення
+  ---
+  duration_ms: 15.9917
+  type: 'test'
+  ...
+# Subtest: UPDATE: Скасування та повернення книг
+ok 3 - UPDATE: Скасування та повернення книг
+  ---
+  duration_ms: 27.6003
+  type: 'test'
+  ...
+# Subtest: DELETE: Каскадне видалення замовлення
+ok 4 - DELETE: Каскадне видалення замовлення
+  ---
+  duration_ms: 12.1203
+  type: 'test'
+  ...
+# Subtest: SELECT 1: Каталог доступних книг
+ok 5 - SELECT 1: Каталог доступних книг
+  ---
+  duration_ms: 11.0825
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Пошук за назвою
+ok 6 - SELECT 2: Пошук за назвою
+  ---
+  duration_ms: 11.8097
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Пошук за автором
+ok 7 - SELECT 2: Пошук за автором
+  ---
+  duration_ms: 6.8889
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Пошук за жанром
+ok 8 - SELECT 2: Пошук за жанром
+  ---
+  duration_ms: 6.0491
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Неіснуюча книга
+ok 9 - SELECT 2: Неіснуюча книга
+  ---
+  duration_ms: 5.7656
+  type: 'test'
+  ...
+# Subtest: SELECT 3: Аналітика продажів
+ok 10 - SELECT 3: Аналітика продажів
+  ---
+  duration_ms: 73.3398
+  type: 'test'
+  ...
+# Subtest: UC04-S02: Недостатньо книг та ROLLBACK
+ok 11 - UC04-S02: Недостатньо книг та ROLLBACK
+  ---
+  duration_ms: 2146.5204
+  type: 'test'
+  ...
+# Subtest: UC04-S03: Некоректна кількість
+ok 12 - UC04-S03: Некоректна кількість
+  ---
+  duration_ms: 0.6017
+  type: 'test'
+  ...
+# Subtest: UC04-S04: Відсутні контактні дані
+ok 13 - UC04-S04: Відсутні контактні дані
+  ---
+  duration_ms: 0.385
+  type: 'test'
+  ...
+# Subtest: Порожнє замовлення
+ok 14 - Порожнє замовлення
+  ---
+  duration_ms: 0.3561
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4854.8066
