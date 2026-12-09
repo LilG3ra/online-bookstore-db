@@ -1,0 +1,209 @@
+TAP version 13
+# Subtest: INSERT: Створення замовлення
+ok 1 - INSERT: Створення замовлення
+  ---
+  duration_ms: 2169.4272
+  type: 'test'
+  ...
+# Subtest: UPDATE: Опрацювання замовлення
+ok 2 - UPDATE: Опрацювання замовлення
+  ---
+  duration_ms: 18.9436
+  type: 'test'
+  ...
+# Subtest: UPDATE: Скасування та повернення книг
+ok 3 - UPDATE: Скасування та повернення книг
+  ---
+  duration_ms: 29.4816
+  type: 'test'
+  ...
+# Subtest: DELETE: Каскадне видалення замовлення
+ok 4 - DELETE: Каскадне видалення замовлення
+  ---
+  duration_ms: 18.3194
+  type: 'test'
+  ...
+# Subtest: SELECT 1: Каталог доступних книг
+ok 5 - SELECT 1: Каталог доступних книг
+  ---
+  duration_ms: 15.9209
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Пошук за назвою
+ok 6 - SELECT 2: Пошук за назвою
+  ---
+  duration_ms: 18.0332
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Пошук за автором
+ok 7 - SELECT 2: Пошук за автором
+  ---
+  duration_ms: 8.6441
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Пошук за жанром
+ok 8 - SELECT 2: Пошук за жанром
+  ---
+  duration_ms: 8.7597
+  type: 'test'
+  ...
+# Subtest: SELECT 2: Неіснуюча книга
+ok 9 - SELECT 2: Неіснуюча книга
+  ---
+  duration_ms: 4.7492
+  type: 'test'
+  ...
+# Subtest: SELECT 3: Аналітика продажів
+ok 10 - SELECT 3: Аналітика продажів
+  ---
+  duration_ms: 75.7785
+  type: 'test'
+  ...
+# Subtest: UC04-S02: Недостатньо книг та ROLLBACK
+ok 11 - UC04-S02: Недостатньо книг та ROLLBACK
+  ---
+  duration_ms: 2155.5752
+  type: 'test'
+  ...
+# Subtest: UC04-S03: Некоректна кількість
+ok 12 - UC04-S03: Некоректна кількість
+  ---
+  duration_ms: 0.8826
+  type: 'test'
+  ...
+# Subtest: UC04-S04: Відсутні контактні дані
+ok 13 - UC04-S04: Відсутні контактні дані
+  ---
+  duration_ms: 0.4371
+  type: 'test'
+  ...
+# Subtest: Порожнє замовлення
+ok 14 - Порожнє замовлення
+  ---
+  duration_ms: 0.1872
+  type: 'test'
+  ...
+# Subtest: Відсутні дані замовлення
+ok 15 - Відсутні дані замовлення
+  ---
+  duration_ms: 6.7296
+  type: 'test'
+  ...
+# Subtest: Відсутні контакти
+ok 16 - Відсутні контакти
+  ---
+  duration_ms: 2.0686
+  type: 'test'
+  ...
+# Subtest: Порожнє замовлення
+ok 17 - Порожнє замовлення
+  ---
+  duration_ms: 0.2921
+  type: 'test'
+  ...
+# Subtest: Некоректний ID користувача
+ok 18 - Некоректний ID користувача
+  ---
+  duration_ms: 0.1478
+  type: 'test'
+  ...
+# Subtest: Некоректний ID видання
+ok 19 - Некоректний ID видання
+  ---
+  duration_ms: 0.1399
+  type: 'test'
+  ...
+# Subtest: Нульова кількість книг
+ok 20 - Нульова кількість книг
+  ---
+  duration_ms: 0.1164
+  type: 'test'
+  ...
+# Subtest: Дробова кількість книг
+ok 21 - Дробова кількість книг
+  ---
+  duration_ms: 0.1235
+  type: 'test'
+  ...
+# Subtest: Дублювання видання
+ok 22 - Дублювання видання
+  ---
+  duration_ms: 0.1216
+  type: 'test'
+  ...
+# Subtest: Некоректний статус
+ok 23 - Некоректний статус
+  ---
+  duration_ms: 0.3023
+  type: 'test'
+  ...
+# Subtest: Некоректний ID при оновленні
+ok 24 - Некоректний ID при оновленні
+  ---
+  duration_ms: 0.1298
+  type: 'test'
+  ...
+# Subtest: Некоректний ID при видаленні
+ok 25 - Некоректний ID при видаленні
+  ---
+  duration_ms: 0.1517
+  type: 'test'
+  ...
+# Subtest: Порожній пошуковий запит
+ok 26 - Порожній пошуковий запит
+  ---
+  duration_ms: 0.1805
+  type: 'test'
+  ...
+# Subtest: Некоректний limit
+ok 27 - Некоректний limit
+  ---
+  duration_ms: 0.1155
+  type: 'test'
+  ...
+# Subtest: Некоректний offset
+ok 28 - Некоректний offset
+  ---
+  duration_ms: 0.0989
+  type: 'test'
+  ...
+# Subtest: Від’ємна мінімальна виручка
+ok 29 - Від’ємна мінімальна виручка
+  ---
+  duration_ms: 0.2228
+  type: 'test'
+  ...
+# Subtest: Некоректне значення виручки
+ok 30 - Некоректне значення виручки
+  ---
+  duration_ms: 0.1196
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5284.6303
+# start of coverage report
+# -------------------------------------------------------------------------------------
+# file                      | line % | branch % | funcs % | uncovered lines
+# -------------------------------------------------------------------------------------
+# src                       |        |          |         | 
+#  config                   |        |          |         | 
+#   database.js             | 100.00 |   100.00 |  100.00 | 
+#  repositories             |        |          |         | 
+#   analytics.repository.js | 100.00 |   100.00 |  100.00 | 
+#   catalog.repository.js   | 100.00 |   100.00 |  100.00 | 
+#   order.repository.js     |  64.33 |    75.00 |   83.33 | 6-13 78-87 121-124 133-171
+#  services                 |        |          |         | 
+#   analytics.service.js    | 100.00 |   100.00 |  100.00 | 
+#   catalog.service.js      | 100.00 |   100.00 |  100.00 | 
+#   order.service.js        | 100.00 |   100.00 |  100.00 | 
+# -------------------------------------------------------------------------------------
+# all files                 |  84.60 |    94.74 |   93.33 | 
+# -------------------------------------------------------------------------------------
+# end of coverage report
