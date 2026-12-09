@@ -128,3 +128,44 @@ export async function deleteOrder(orderId) {
     deleted: true
   };
 }
+
+export async function searchBooks(query, limit = 20, offset = 0) {
+  return prisma.book.findMany({
+    where: {
+      OR: [
+        {
+          title: {
+            contains: query,
+            mode: 'insensitive'
+          }
+        },
+        {
+          author: {
+            name: {
+              contains: query,
+              mode: 'insensitive'
+            }
+          }
+        },
+        {
+          genre: {
+            name: {
+              contains: query,
+              mode: 'insensitive'
+            }
+          }
+        }
+      ]
+    },
+    include: {
+      author: true,
+      genre: true
+    },
+    orderBy: [
+      { title: 'asc' },
+      { id: 'asc' }
+    ],
+    take: limit,
+    skip: offset
+  });
+}
