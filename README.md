@@ -12,13 +12,18 @@
 ## Використані технології
 
 - JavaScript (ES Modules)
-- Node.js 22
-- PostgreSQL 16
-- Prisma ORM 6
+- Node.js 22.23.3
+- npm 10.9.9
+- PostgreSQL 16.16
+- Prisma ORM 6.19.3
+- Prisma Client 6.19.3
+- Prisma Studio 0.511.0
 - Node.js Test Runner (node:test)
-- Docker Compose
-- Git
-- GitHub
+- Docker 29.10.1
+- Docker Compose 5.8.1
+- Git 2.56.1.windows.2
+- Visual Studio Code 1.149.0
+- Mermaid (ER-діаграма)
 
 ## Реалізовані сценарії
 
