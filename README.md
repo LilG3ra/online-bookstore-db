@@ -191,7 +191,7 @@ docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_p
 
 ## Документація
 
-- [Схема бази даних](https://github.com/LilG3ra/online-bookstore-db/docs/schema.md)
-- [SQL-запити](https://github.com/LilG3ra/online-bookstore-db/docs/queries.md)
-- [Результати тестування](https://github.com/LilG3ra/online-bookstore-db/docs/test-results.txt)
-- [Покриття коду](https://github.com/LilG3ra/online-bookstore-db/docs/test-coverage.txt)
+- [Схема бази даних](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/schema.md)
+- [SQL-запити](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/queries.md)
+- [Результати тестування](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/test-results.txt)
+- [Покриття коду](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/test-coverage.txt)
