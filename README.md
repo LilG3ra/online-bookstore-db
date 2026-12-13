@@ -46,7 +46,7 @@
 
 ## Запуск
 
-Для запуску необхідно встановити Git та Docker Desktop.
+Для запуску через Docker необхідно встановити Git та Docker Desktop.
 
 Клонувати репозиторій:
 
@@ -139,7 +139,9 @@ docker compose run --rm app node scripts/demo-analytics.js 500
 
 ## Тестування
 
-Для тестування використовується окрема база даних `bookstore_test`, щоб не змінювати дані основної БД.
+Для тестування використовується окрема база даних `bookstore_test`. Тестові дані створюються автоматично та видаляються після завершення тестів.
+
+Перед запуском тестів необхідно запустити PostgreSQL та підготувати тестову базу даних.
 
 Якщо тестова база ще не створена, виконати:
 
@@ -147,22 +149,29 @@ docker compose run --rm app node scripts/demo-analytics.js 500
 docker compose exec postgres psql -U bookstore_user -d postgres -c "CREATE DATABASE bookstore_test;"
 ```
 
-Застосувати міграції:
+Застосувати міграції до тестової бази:
 
 ```cmd
 docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_password@postgres:5432/bookstore_test?schema=public" app npx prisma migrate deploy
 ```
 
-Завантажити початкові дані:
-
-```cmd
-docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_password@postgres:5432/bookstore_test?schema=public" app node prisma/seed.cjs
-```
+У командах із параметрами підключення використовуються прикладові облікові дані. Якщо їх було змінено у `.env`, необхідно вказати відповідні значення.
 
 ### Запуск усіх тестів
 
+Локально, за наявності Node.js та npm:
+
 ```cmd
-docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_password@postgres:5432/bookstore_test?schema=public" app node --test --test-concurrency=1
+npm ci
+npx prisma generate
+npm test
+```
+
+Запуск через Docker:
+
+```cmd
+docker compose build app
+docker compose run --rm app npm test
 ```
 
 ### Запуск окремого тестового файлу
@@ -174,8 +183,16 @@ docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_p
 ### Перевірка покриття коду
 
 ```cmd
-docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_password@postgres:5432/bookstore_test?schema=public" app node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include="src/**/*.js" --test-coverage-lines=70
+npm run test:coverage
 ```
+
+Або через Docker:
+
+```cmd
+docker compose run --rm app npm run test:coverage
+```
+
+Покриття розраховується лише для програмного коду в папці `src`. Мінімальний поріг покриття рядків становить 70%.
 
 ### Результати тестування
 
@@ -185,9 +202,9 @@ docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_p
 | Модульні тести | 16 |
 | Успішно пройдено | 30 |
 | Помилки | 0 |
-| Покриття рядків | 84,60% |
-| Покриття розгалужень | 94,74% |
-| Покриття функцій | 93,33% |
+| Покриття рядків | 85,09% |
+| Покриття розгалужень | 94,92% |
+| Покриття функцій | 94,12% |
 
 ## Документація
 
@@ -195,3 +212,4 @@ docker compose run --rm -e DATABASE_URL="postgresql://bookstore_user:bookstore_p
 - [SQL-запити](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/queries.md)
 - [Результати тестування](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/test-results.txt)
 - [Покриття коду](https://github.com/LilG3ra/online-bookstore-db/blob/main/docs/test-coverage.txt)
+
