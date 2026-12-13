@@ -1,10 +1,9 @@
-import { searchBooks } from '../repositories/catalog.repository.js';
+import {
+  searchBooks,
+  getCatalog as getCatalogFromRepository
+} from '../repositories/catalog.repository.js';
 
-export async function findBooks(query, limit = 20, offset = 0) {
-  if (typeof query !== 'string' || !query.trim()) {
-    throw new Error('Пошуковий запит не може бути порожнім');
-  }
-
+function validatePagination(limit, offset) {
   if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
     throw new Error('Некоректний limit');
   }
@@ -12,6 +11,20 @@ export async function findBooks(query, limit = 20, offset = 0) {
   if (!Number.isInteger(offset) || offset < 0) {
     throw new Error('Некоректний offset');
   }
+}
+
+export async function getCatalog(limit = 20, offset = 0) {
+  validatePagination(limit, offset);
+
+  return getCatalogFromRepository(limit, offset);
+}
+
+export async function findBooks(query, limit = 20, offset = 0) {
+  if (typeof query !== 'string' || !query.trim()) {
+    throw new Error('Пошуковий запит не може бути порожнім');
+  }
+
+  validatePagination(limit, offset);
 
   return searchBooks(query.trim(), limit, offset);
 }
