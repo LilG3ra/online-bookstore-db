@@ -4,16 +4,18 @@ import assert from 'node:assert/strict';
 import prisma from '../../src/config/database.js';
 
 import {
+  createFixture,
+  cleanupFixture
+} from '../fixtures.js';
+
+import {
   placeOrder,
   changeOrderStatus,
   removeOrder
 } from '../../src/services/order.service.js';
 
 import {
-  getCatalog
-} from '../../src/repositories/catalog.repository.js';
-
-import {
+  getCatalog,
   findBooks
 } from '../../src/services/catalog.service.js';
 
@@ -21,30 +23,18 @@ import {
   getGenreSalesReport
 } from '../../src/services/analytics.service.js';
 
+let fixture;
 let edition;
 let order;
 
-const contacts = {
-  customerName: 'Integration Test',
-  customerPhone: '+380000000000',
-  customerEmail: 'integration-test@example.com'
-};
-
 before(async () => {
-  const [db] = await prisma.$queryRaw`
-    SELECT current_database() AS name
-  `;
-
-  assert.equal(db.name, 'bookstore_test');
-
-  edition = await prisma.edition.findUniqueOrThrow({
-    where: { isbn: '9780000000002' }
-  });
+  fixture = await createFixture();
+  edition = fixture.edition;
 });
 
 test('INSERT: Створення замовлення', async () => {
   order = await placeOrder({
-    ...contacts,
+    ...fixture.contacts,
     items: [
       {
         editionId: edition.id,
@@ -57,6 +47,11 @@ test('INSERT: Створення замовлення', async () => {
   assert.equal(order.userId, null);
   assert.equal(order.items.length, 1);
   assert.equal(order.items[0].quantity, 2);
+
+  assert.ok(
+    order.items[0].priceSnapshot.equals(edition.price)
+  );
+
   assert.ok(
     order.items[0].itemTotal.equals(edition.price.mul(2))
   );
@@ -124,76 +119,82 @@ test('SELECT 1: Каталог доступних книг', async () => {
 });
 
 test('SELECT 2: Пошук за назвою', async () => {
-  const books = await findBooks('Кобзар');
+  const books = await findBooks(fixture.book.title);
 
-  assert.ok(books.some(book => book.title === 'Кобзар'));
+  assert.ok(
+    books.some(book => book.id === fixture.book.id)
+  );
 });
 
 test('SELECT 2: Пошук за автором', async () => {
-  const books = await findBooks('Франко');
+  const books = await findBooks(fixture.author.name);
 
   assert.ok(
-    books.some(book => book.title === 'Захар Беркут')
+    books.some(book => book.id === fixture.book.id)
   );
 });
 
 test('SELECT 2: Пошук за жанром', async () => {
-  const books = await findBooks('Поезія');
+  const books = await findBooks(fixture.genre.name);
 
   assert.ok(
-    books.some(book => book.genre.name === 'Поезія')
+    books.some(book => book.genre.id === fixture.genre.id)
   );
 });
 
 test('SELECT 2: Неіснуюча книга', async () => {
-  const books = await findBooks('ABC123');
+  const books = await findBooks(
+    `${fixture.book.title}-not-found`
+  );
 
   assert.equal(books.length, 0);
 });
 
 test('SELECT 3: Аналітика продажів', async () => {
   const sale = await placeOrder({
-    ...contacts,
-    items: [{ editionId: edition.id, quantity: 2 }]
+    ...fixture.contacts,
+    items: [
+      {
+        editionId: edition.id,
+        quantity: 2
+      }
+    ]
   });
 
-  try {
-    await changeOrderStatus(sale.id, 'PROCESSING');
-    await changeOrderStatus(sale.id, 'COMPLETED');
+  await changeOrderStatus(sale.id, 'PROCESSING');
+  await changeOrderStatus(sale.id, 'COMPLETED');
 
-    const report = await getGenreSalesReport(0);
+  const report = await getGenreSalesReport(0);
 
-    const poetry = report.find(
-      row => row.genre === 'Поезія'
-    );
+  const genreSales = report.find(
+    row => row.genre === fixture.genre.name
+  );
 
-    assert.ok(poetry);
-    assert.equal(poetry.books_sold, 2);
-    assert.equal(poetry.order_count, 1);
-    assert.equal(poetry.revenue.toFixed(2), '900.00');
+  assert.ok(genreSales);
+  assert.equal(genreSales.books_sold, 2);
+  assert.equal(genreSales.order_count, 1);
 
-    const filtered = await getGenreSalesReport(1000);
+  const expectedRevenue = edition.price.mul(2);
 
-    assert.ok(
-      !filtered.some(row => row.genre === 'Поезія')
-    );
+  assert.ok(
+    genreSales.revenue.equals(expectedRevenue)
+  );
 
-  } finally {
-    // Очищення власних тестових даних
-    await prisma.$transaction([
-      prisma.order.delete({
-        where: { id: sale.id }
-      }),
-      prisma.edition.update({
-        where: { id: edition.id },
-        data: {
-          stock: { increment: 2 }
-        }
-      })
-    ]);
-  }
+  const filtered = await getGenreSalesReport(
+    expectedRevenue.toNumber() + 1
+  );
+
+  assert.ok(
+    !filtered.some(
+      row => row.genre === fixture.genre.name
+    )
+  );
 });
 
 after(async () => {
-  await prisma.$disconnect();
+  try {
+    await cleanupFixture(fixture);
+  } finally {
+    await prisma.$disconnect();
+  }
 });
