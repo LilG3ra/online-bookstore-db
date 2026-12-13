@@ -1,3 +1,4 @@
+// Інтеграційні тести помилкових сценаріїв оформлення замовлення.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,6 +16,7 @@ before(async () => {
   fixture = await createFixture();
 });
 
+// Перевіряємо відкат усієї транзакції, якщо для другої позиції книг недостатньо.
 test('UC04-S02: Недостатньо книг та ROLLBACK', async () => {
   const available = fixture.edition;
   const unavailable = fixture.unavailable;
@@ -30,6 +32,7 @@ test('UC04-S02: Недостатньо книг та ROLLBACK', async () => {
     order: orderFilter
   };
 
+  // Запам’ятовуємо кількість замовлень і позицій до невдалої операції.
   const ordersBefore = await prisma.order.count({
     where: orderFilter
   });
@@ -55,6 +58,7 @@ test('UC04-S02: Недостатньо книг та ROLLBACK', async () => {
     /недостатньо примірників/i
   );
 
+  // Після помилки перевіряємо, що залишок першого видання не змінився.
   const editionAfter = await prisma.edition.findUniqueOrThrow({
     where: { id: available.id }
   });
@@ -72,6 +76,7 @@ test('UC04-S02: Недостатньо книг та ROLLBACK', async () => {
   );
 });
 
+// Перевіряємо, що від’ємна кількість книг відхиляється.
 test('UC04-S03: Некоректна кількість', async () => {
   await assert.rejects(
     () => placeOrder({
@@ -87,6 +92,7 @@ test('UC04-S03: Некоректна кількість', async () => {
   );
 });
 
+// Перевіряємо обов’язковість контактів покупця.
 test('UC04-S04: Відсутні контактні дані', async () => {
   await assert.rejects(
     () => placeOrder({
@@ -103,6 +109,7 @@ test('UC04-S04: Відсутні контактні дані', async () => {
   );
 });
 
+// Перевіряємо заборону замовлення без позицій.
 test('Порожнє замовлення', async () => {
   await assert.rejects(
     () => placeOrder({
@@ -113,6 +120,7 @@ test('Порожнє замовлення', async () => {
   );
 });
 
+// Очищуємо тестові дані навіть після помилок перевірок.
 after(async () => {
   try {
     await cleanupFixture(fixture);

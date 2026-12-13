@@ -1,15 +1,18 @@
 import { randomUUID, randomInt } from 'node:crypto';
 import prisma from '../src/config/database.js';
 
+// Створює незалежний набір тестових записів для інтеграційних тестів.
 export async function createFixture() {
   const [db] = await prisma.$queryRaw`
     SELECT current_database() AS name
   `;
 
+  // Захист від випадкового запуску тестів у робочій базі даних.
   if (db.name !== 'bookstore_test') {
     throw new Error('Тести дозволено запускати лише у bookstore_test');
   }
 
+  // Унікальна мітка дозволяє відрізняти дані різних запусків тестів.
   const tag = randomUUID();
 
   const fixture = await prisma.$transaction(async tx => {
@@ -33,6 +36,7 @@ export async function createFixture() {
       }
     });
 
+    // Створюємо доступне видання з 20 примірниками.
     const edition = await tx.edition.create({
       data: {
         bookId: book.id,
@@ -44,6 +48,7 @@ export async function createFixture() {
       }
     });
 
+    // Окреме видання з нульовим залишком потрібне для перевірки відмови в замовленні.
     const unavailable = await tx.edition.create({
       data: {
         bookId: book.id,
@@ -75,10 +80,13 @@ export async function createFixture() {
   };
 }
 
+// Видаляє тільки записи, створені конкретною тестовою фікстурою.
 export async function cleanupFixture(fixture) {
   if (!fixture) return;
 
   await prisma.$transaction(async tx => {
+    // Спочатку видаляємо замовлення, потім видання та решту пов’язаних записів,
+    // щоб не порушувати обмеження зовнішніх ключів.
     await tx.order.deleteMany({
       where: {
         customerName: fixture.contacts.customerName

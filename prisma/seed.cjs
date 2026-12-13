@@ -1,11 +1,14 @@
 
+// Початкове наповнення БД даними каталогу та тестовим покупцем.
 require('dotenv').config();
 
 const { PrismaClient } = require('@prisma/client');
 const prisma = new PrismaClient();
 
 async function main() {
+  // Усі записи початкового каталогу додаються в одній транзакції.
   await prisma.$transaction(async (tx) => {
+    // Початковий набір із шести книг, їхніх видань, авторів, жанрів та видавництв.
     const data = [
       {
         author: 'Антуан де Сент-Екзюпері',
@@ -69,7 +72,9 @@ async function main() {
       }
     ];
 
+    // Для кожного видання створюємо або знаходимо необхідні пов’язані записи.
     for (const item of data) {
+      // Автор не має унікального обмеження за іменем, тому спочатку шукаємо його.
       let author = await tx.author.findFirst({
         where: { name: item.author }
       });
@@ -80,6 +85,7 @@ async function main() {
         });
       }
 
+      // upsert знаходить запис за унікальним полем або створює його, якщо він відсутній.
       const genre = await tx.genre.upsert({
         where: { name: item.genre },
         update: {},
@@ -92,6 +98,7 @@ async function main() {
         create: { name: item.publisher }
       });
 
+      // Шукаємо наявну книгу за назвою та автором, щоб не створювати дублікати.
       let book = await tx.book.findFirst({
         where: {
           title: item.title,
@@ -109,6 +116,7 @@ async function main() {
         });
       }
 
+      // ISBN однозначно визначає видання; при повторному запуску оновлюється лише ціна, не залишок.
       await tx.edition.upsert({
         where: { isbn: item.isbn },
         update: {
@@ -125,6 +133,7 @@ async function main() {
       });
     }
 
+    // Створюємо демонстраційного користувача, якщо такого email ще немає.
     await tx.user.upsert({
       where: { email: 'customer@example.com' },
       update: {},
@@ -143,6 +152,7 @@ main()
     console.error(error);
     process.exitCode = 1;
   })
+  // Закриваємо підключення до БД незалежно від результату виконання.
   .finally(async () => {
     await prisma.$disconnect();
   });

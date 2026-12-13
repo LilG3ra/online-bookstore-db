@@ -1,4 +1,5 @@
 services:
+  # Окремий контейнер PostgreSQL для зберігання даних магазину.
   postgres:
     image: postgres:16
     container_name: bookstore-postgres
@@ -7,21 +8,27 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       POSTGRES_DB: ${POSTGRES_DB}
+    # База даних доступна через порт 5432 лише на локальному комп’ютері.
     ports:
       - "127.0.0.1:5432:5432"
+    # Іменований том зберігає дані навіть після видалення контейнера.
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    # Перевіряємо готовність PostgreSQL приймати підключення.
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
       timeout: 5s
       retries: 10
 
+  # Контейнер застосунку, який збирається за Dockerfile.
   app:
     build: .
     container_name: bookstore-app
     environment:
+      # У мережі Docker адресою БД є назва сервісу postgres, а не localhost.
       DATABASE_URL: "postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public"
+    # Застосунок запускається лише після успішної перевірки готовності БД.
     depends_on:
       postgres:
         condition: service_healthy

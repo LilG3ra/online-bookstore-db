@@ -1,3 +1,4 @@
+// Модульні тести перевіряють валідацію бізнес-логіки без виконання запитів до БД.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -15,12 +16,14 @@ import {
   getGenreSalesReport
 } from '../../src/services/analytics.service.js';
 
+// Базовий коректний об’єкт замовлення для створення помилкових варіантів.
 const validOrder = {
   customerName: 'Тестовий покупець',
   customerPhone: '+380501234567',
   items: [{ editionId: 1, quantity: 2 }]
 };
 
+// Кожен тестовий випадок містить назву, дію з некоректними даними та очікувану помилку.
 const cases = [
   [
     'Відсутні дані замовлення',
@@ -119,6 +122,7 @@ const cases = [
   ]
 ];
 
+// Для кожного випадку створюємо окремий тест і перевіряємо текст помилки.
 for (const [name, action, expectedError] of cases) {
   test(name, async () => {
     await assert.rejects(action, expectedError);

@@ -1,7 +1,10 @@
 import prisma from '../config/database.js';
 
+// Створює замовлення, резервує книги та записує позиції замовлення в одній транзакції.
+// Якщо будь-яка операція завершується помилкою, зміни автоматично скасовуються (ROLLBACK).
 export async function createOrder(data) {
   return prisma.$transaction(async (tx) => {
+    // Перевіряємо існування користувача, якщо він зареєстрований; гостьове замовлення дозволено.
     if (data.userId != null) {
       const user = await tx.user.findUnique({
         where: { id: data.userId }
@@ -12,6 +15,7 @@ export async function createOrder(data) {
       }
     }
 
+    // Спочатку створюємо основний запис замовлення з контактами покупця.
     const order = await tx.order.create({
       data: {
         userId: data.userId,
@@ -21,6 +25,8 @@ export async function createOrder(data) {
       }
     });
 
+    // Для кожної позиції зменшуємо залишок лише за умови, що книг достатньо.
+    // Перевірка та списання виконуються одним запитом, щоб уникнути продажу понад залишок.
     for (const item of data.items) {
       const updated = await tx.edition.updateMany({
         where: {
@@ -32,6 +38,7 @@ export async function createOrder(data) {
         }
       });
 
+      // Якщо жоден запис не оновився, видання відсутнє або книг недостатньо.
       if (updated.count === 0) {
         throw new Error(
           `Видання ${item.editionId} відсутнє або недостатньо примірників`
@@ -42,6 +49,8 @@ export async function createOrder(data) {
         where: { id: item.editionId }
       });
 
+      // Фіксуємо ціну на момент замовлення та обчислюємо суму позиції.
+      // Подальша зміна ціни видання не змінить історію замовлення.
       await tx.orderItem.create({
         data: {
           orderId: order.id,
@@ -60,10 +69,12 @@ export async function createOrder(data) {
   });
 }
 
+// Оновлює статус замовлення та за потреби повертає книги на склад у транзакції.
 export async function updateOrderStatus(
   orderId, newStatus, allowedFrom
 ) {
   return prisma.$transaction(async (tx) => {
+    // Оновлення дозволено лише з початкових статусів, переданих сервісом.
     const updated = await tx.order.updateMany({
       where: {
         id: orderId,
@@ -75,6 +86,7 @@ export async function updateOrderStatus(
     });
 
     if (updated.count === 0) {
+      // Розрізняємо відсутність замовлення та заборонений перехід статусу.
       const order = await tx.order.findUnique({
         where: { id: orderId }
       });
@@ -86,6 +98,8 @@ export async function updateOrderStatus(
       throw new Error('Недопустима зміна статусу');
     }
 
+    // При скасуванні повертаємо зарезервовану кількість кожного видання на склад.
+    // Сортування за ID забезпечує однакову послідовність оновлення видань.
     if (newStatus === 'CANCELLED') {
       const items = await tx.orderItem.findMany({
         where: { orderId },
@@ -109,6 +123,7 @@ export async function updateOrderStatus(
   });
 }
 
+// Видаляє тільки скасоване замовлення. Його позиції видаляються каскадно на рівні БД.
 export async function deleteOrder(orderId) {
   const deleted = await prisma.order.deleteMany({
     where: {
@@ -129,6 +144,8 @@ export async function deleteOrder(orderId) {
   };
 }
 
+// Пошук книг за частиною назви, імені автора або жанру без урахування регістру.
+// limit обмежує кількість результатів, offset пропускає попередні записи.
 export async function searchBooks(query, limit = 20, offset = 0) {
   return prisma.book.findMany({
     where: {
