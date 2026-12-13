@@ -96,7 +96,7 @@ docker compose down
 Пошук книги:
 
 ```cmd
-docker compose run --rm app node scripts/demo-search.js Кобзар
+docker compose run --rm app node scripts/demo-search.js "Маленький принц"
 ```
 
 Створення замовлення:

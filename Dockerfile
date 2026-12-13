@@ -15,4 +15,4 @@ COPY . .
 
 RUN npx prisma generate
 
-CMD ["sh", "-c", "npx prisma migrate deploy && node prisma/seed.cjs && node scripts/demo-search.js Кобзар"]
+CMD ["sh", "-c", "npx prisma migrate deploy && node prisma/seed.cjs && node scripts/demo-search.js 'Маленький принц'"]
