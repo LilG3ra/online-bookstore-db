@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const { PrismaClient } = require('@prisma/client');
@@ -7,44 +8,64 @@ async function main() {
   await prisma.$transaction(async (tx) => {
     const data = [
       {
-        author: 'Тарас Шевченко',
-        genre: 'Поезія',
+        author: 'Антуан де Сент-Екзюпері',
+        genre: 'Філософська казка',
         publisher: 'Фоліо',
-        title: 'Кобзар',
-        isbn: '9780000000002',
-        year: 2024,
-        price: 450,
-        stock: 20
+        title: 'Маленький принц',
+        isbn: '9789660398504',
+        year: 2026,
+        price: 160,
+        stock: 25
       },
       {
-        author: 'Іван Франко',
-        genre: 'Класика',
-        publisher: 'Фоліо',
-        title: 'Захар Беркут',
-        isbn: '9780000000019',
-        year: 2023,
-        price: 320,
+        author: 'Гарпер Лі',
+        genre: 'Соціальний роман',
+        publisher: 'Stone Publishing',
+        title: 'Вбити пересмішника',
+        isbn: '9786178750244',
+        year: 2026,
+        price: 600,
         stock: 15
       },
       {
-        author: 'Леся Українка',
-        genre: 'Драматургія',
-        publisher: 'Ранок',
-        title: 'Лісова пісня',
-        isbn: '9780000000026',
+        author: 'Сюзанна Коллінз',
+        genre: 'Антиутопія',
+        publisher: 'BookChef',
+        title: 'Голодні ігри',
+        isbn: '9786175482254',
         year: 2024,
-        price: 280,
-        stock: 10
+        price: 300,
+        stock: 30
       },
       {
-        author: 'Іван Багряний',
-        genre: 'Пригоди',
-        publisher: 'Ранок',
-        title: 'Тигролови',
-        isbn: '9780000000033',
+        author: 'Денніс Лігейн',
+        genre: 'Психологічний трилер',
+        publisher: 'КСД',
+        title: 'Острів проклятих',
+        isbn: '9786171500549',
+        year: 2023,
+        price: 415,
+        stock: 12
+      },
+      {
+        author: 'Ден Браун',
+        genre: 'Детективний трилер',
+        publisher: 'КСД',
+        title: 'Код да Вінчі',
+        isbn: '9786171502796',
+        year: 2024,
+        price: 490,
+        stock: 20
+      },
+      {
+        author: 'Джоан Ролінґ',
+        genre: 'Фентезі',
+        publisher: 'А-БА-БА-ГА-ЛА-МА-ГА',
+        title: 'Гаррі Поттер і філософський камінь',
+        isbn: '9789667047399',
         year: 2025,
-        price: 390,
-        stock: 0
+        price: 425,
+        stock: 40
       }
     ];
 
@@ -90,7 +111,9 @@ async function main() {
 
       await tx.edition.upsert({
         where: { isbn: item.isbn },
-        update: {},
+        update: {
+          price: item.price
+        },
         create: {
           bookId: book.id,
           publisherId: publisher.id,

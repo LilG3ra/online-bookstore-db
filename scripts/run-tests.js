@@ -7,7 +7,11 @@ url.pathname = '/bookstore_test';
 const args = ['--test', '--test-concurrency=1'];
 
 if (process.argv.includes('--coverage')) {
-  args.push('--experimental-test-coverage');
+  args.push(
+    '--experimental-test-coverage',
+    '--test-coverage-include=src/**/*.js',
+    '--test-coverage-lines=70'
+  );
 }
 
 args.push(

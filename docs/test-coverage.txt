@@ -6,181 +6,181 @@ TAP version 13
 # Subtest: INSERT: Створення замовлення
 ok 1 - INSERT: Створення замовлення
   ---
-  duration_ms: 2124.0544
+  duration_ms: 2144.7936
   type: 'test'
   ...
 # Subtest: UPDATE: Опрацювання замовлення
 ok 2 - UPDATE: Опрацювання замовлення
   ---
-  duration_ms: 8.3173
+  duration_ms: 11.0842
   type: 'test'
   ...
 # Subtest: UPDATE: Скасування та повернення книг
 ok 3 - UPDATE: Скасування та повернення книг
   ---
-  duration_ms: 13.2089
+  duration_ms: 19.2387
   type: 'test'
   ...
 # Subtest: DELETE: Каскадне видалення замовлення
 ok 4 - DELETE: Каскадне видалення замовлення
   ---
-  duration_ms: 7.5385
+  duration_ms: 7.845
   type: 'test'
   ...
 # Subtest: SELECT 1: Каталог доступних книг
 ok 5 - SELECT 1: Каталог доступних книг
   ---
-  duration_ms: 5.818
+  duration_ms: 6.0734
   type: 'test'
   ...
 # Subtest: SELECT 2: Пошук за назвою
 ok 6 - SELECT 2: Пошук за назвою
   ---
-  duration_ms: 5.9682
+  duration_ms: 7.574
   type: 'test'
   ...
 # Subtest: SELECT 2: Пошук за автором
 ok 7 - SELECT 2: Пошук за автором
   ---
-  duration_ms: 3.5424
+  duration_ms: 3.8666
   type: 'test'
   ...
 # Subtest: SELECT 2: Пошук за жанром
 ok 8 - SELECT 2: Пошук за жанром
   ---
-  duration_ms: 3.5081
+  duration_ms: 3.9361
   type: 'test'
   ...
 # Subtest: SELECT 2: Неіснуюча книга
 ok 9 - SELECT 2: Неіснуюча книга
   ---
-  duration_ms: 2.4261
+  duration_ms: 2.4343
   type: 'test'
   ...
 # Subtest: SELECT 3: Аналітика продажів
 ok 10 - SELECT 3: Аналітика продажів
   ---
-  duration_ms: 27.808
+  duration_ms: 34.3081
   type: 'test'
   ...
 # Subtest: UC04-S02: Недостатньо книг та ROLLBACK
 ok 11 - UC04-S02: Недостатньо книг та ROLLBACK
   ---
-  duration_ms: 2127.6944
+  duration_ms: 2100.4957
   type: 'test'
   ...
 # Subtest: UC04-S03: Некоректна кількість
 ok 12 - UC04-S03: Некоректна кількість
   ---
-  duration_ms: 0.4223
+  duration_ms: 0.3146
   type: 'test'
   ...
 # Subtest: UC04-S04: Відсутні контактні дані
 ok 13 - UC04-S04: Відсутні контактні дані
   ---
-  duration_ms: 0.1888
+  duration_ms: 0.4033
   type: 'test'
   ...
 # Subtest: Порожнє замовлення
 ok 14 - Порожнє замовлення
   ---
-  duration_ms: 0.2563
+  duration_ms: 0.2443
   type: 'test'
   ...
 # Subtest: Відсутні дані замовлення
 ok 15 - Відсутні дані замовлення
   ---
-  duration_ms: 4.9037
+  duration_ms: 5.4392
   type: 'test'
   ...
 # Subtest: Відсутні контакти
 ok 16 - Відсутні контакти
   ---
-  duration_ms: 1.4154
+  duration_ms: 1.4902
   type: 'test'
   ...
 # Subtest: Порожнє замовлення
 ok 17 - Порожнє замовлення
   ---
-  duration_ms: 0.2058
+  duration_ms: 0.2044
   type: 'test'
   ...
 # Subtest: Некоректний ID користувача
 ok 18 - Некоректний ID користувача
   ---
-  duration_ms: 0.1104
+  duration_ms: 0.1045
   type: 'test'
   ...
 # Subtest: Некоректний ID видання
 ok 19 - Некоректний ID видання
   ---
-  duration_ms: 0.0948
+  duration_ms: 0.1043
   type: 'test'
   ...
 # Subtest: Нульова кількість книг
 ok 20 - Нульова кількість книг
   ---
-  duration_ms: 0.0772
+  duration_ms: 0.0794
   type: 'test'
   ...
 # Subtest: Дробова кількість книг
 ok 21 - Дробова кількість книг
   ---
-  duration_ms: 0.0924
+  duration_ms: 0.0829
   type: 'test'
   ...
 # Subtest: Дублювання видання
 ok 22 - Дублювання видання
   ---
-  duration_ms: 0.0866
+  duration_ms: 0.0916
   type: 'test'
   ...
 # Subtest: Некоректний статус
 ok 23 - Некоректний статус
   ---
-  duration_ms: 0.1876
+  duration_ms: 0.1827
   type: 'test'
   ...
 # Subtest: Некоректний ID при оновленні
 ok 24 - Некоректний ID при оновленні
   ---
-  duration_ms: 0.0905
+  duration_ms: 0.0881
   type: 'test'
   ...
 # Subtest: Некоректний ID при видаленні
 ok 25 - Некоректний ID при видаленні
   ---
-  duration_ms: 0.1121
+  duration_ms: 0.0866
   type: 'test'
   ...
 # Subtest: Порожній пошуковий запит
 ok 26 - Порожній пошуковий запит
   ---
-  duration_ms: 0.1161
+  duration_ms: 0.0956
   type: 'test'
   ...
 # Subtest: Некоректний limit
 ok 27 - Некоректний limit
   ---
-  duration_ms: 0.1075
+  duration_ms: 0.1161
   type: 'test'
   ...
 # Subtest: Некоректний offset
 ok 28 - Некоректний offset
   ---
-  duration_ms: 0.08
+  duration_ms: 0.0739
   type: 'test'
   ...
 # Subtest: Від’ємна мінімальна виручка
 ok 29 - Від’ємна мінімальна виручка
   ---
-  duration_ms: 0.1743
+  duration_ms: 0.1549
   type: 'test'
   ...
 # Subtest: Некоректне значення виручки
 ok 30 - Некоректне значення виручки
   ---
-  duration_ms: 0.2002
+  duration_ms: 0.086
   type: 'test'
   ...
 1..30
@@ -191,7 +191,7 @@ ok 30 - Некоректне значення виручки
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4784.1782
+# duration_ms 4798.9476
 # start of coverage report
 # -------------------------------------------------------------------------------------
 # file                      | line % | branch % | funcs % | uncovered lines
@@ -207,14 +207,7 @@ ok 30 - Некоректне значення виручки
 #   analytics.service.js    | 100.00 |   100.00 |  100.00 | 
 #   catalog.service.js      | 100.00 |   100.00 |  100.00 | 
 #   order.service.js        | 100.00 |   100.00 |  100.00 | 
-# test                      |        |          |         | 
-#  fixtures.js              |  98.15 |    71.43 |  100.00 | 10-11
-#  integration              |        |          |         | 
-#   bookstore.test.js       | 100.00 |   100.00 |   94.44 | 
-#   order-errors.test.js    | 100.00 |   100.00 |  100.00 | 
-#  unit                     |        |          |         | 
-#   validation.test.js      | 100.00 |   100.00 |  100.00 | 
 # -------------------------------------------------------------------------------------
-# all files                 |  93.47 |    95.65 |   96.97 | 
+# all files                 |  85.09 |    94.92 |   94.12 | 
 # -------------------------------------------------------------------------------------
 # end of coverage report
