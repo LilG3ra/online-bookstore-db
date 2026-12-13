@@ -3,7 +3,7 @@ import { placeOrder } from '../src/services/order.service.js';
 
 try {
   const edition = await prisma.edition.findUniqueOrThrow({
-    where: { isbn: '9780000000002' }
+    where: { isbn: '9789660398504' }
   });
 
   const order = await placeOrder({
