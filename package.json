@@ -4,7 +4,7 @@
   "description": "Серверна частина та база даних онлайн-магазину друкованих книг. Технологічний стек: JavaScript, Node.js, PostgreSQL, Prisma ORM та Docker Compose.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node scripts/run-tests.js"
   },
   "repository": {
     "type": "git",
